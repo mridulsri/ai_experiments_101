@@ -1,34 +1,37 @@
 from dotenv import load_dotenv
-import os
-from langchain_core.prompts import PromptTemplate
-from langchain_openai import ChatOpenAI 
 
 load_dotenv()
 
+from langchain.agents import create_agent
+from langchain.tools import tool
+from langchain_core.messages import HumanMessage 
+from langchain_openai import ChatOpenAI
+
+
+
+
+@tool
+def search(query: str) -> str:
+    """
+    Tool that searches the web. 
+
+    Args:
+        query (str): the search query
+
+    Returns:
+        str: the search results
+    """
+    return f"Search results for {query}"
+
+llm = ChatOpenAI()
+tools = [search]
+agent = create_agent(model=llm, tools=tools)
 
 def main():
     print("Hello from langchain-course!")
-    print(os.getenv("OPENAI_API_KEY"))
+    result = agent.invoke({"messages":HumanMessage(content="What is LangChain?")})
+    print(result.content)
     
-    information = """Python is a programming language that lets you work quickly and integrate systems more effectively."""
-    
-    summary_template = """Summarize the following information in a concise manner:
-    {information}
-    """
-    
-    summary_prompt_template = PromptTemplate(
-        input_variables=["information"],
-        template=summary_template
-    )
-    
-    llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0)
-    chain = summary_prompt_template | llm # LLMChain(llm=llm, prompt=summary_prompt_template)   
-    response = chain.invoke(input={"information": information})
-    
-    print(response)
-    
-    
-
 
 if __name__ == "__main__":
     main()

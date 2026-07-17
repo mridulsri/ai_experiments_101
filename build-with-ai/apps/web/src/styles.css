@@ -1,0 +1,296 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --bg-1: #f5f0e8;
+  --bg-2: #ece6d9;
+  --ink: #1c1e1c;
+  --muted: #5f5b52;
+  --sand: #ecd8b7;
+  --mint: #b6d7c5;
+  --coral: #f3b8a7;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-border: rgba(17, 17, 17, 0.08);
+  --shadow: 0 20px 40px rgba(16, 16, 12, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 8%, #fff3df 0, transparent 45%),
+    radial-gradient(circle at 88% 92%, #d4ecdf 0, transparent 45%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.brand-wrap h1 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.subtitle,
+.muted {
+  margin: 0;
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.chip-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chip-nav a {
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.88rem;
+}
+
+.page-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-card,
+.ui-card,
+.card {
+  border-radius: 20px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.ui-card {
+  padding: 1rem;
+}
+
+.ui-card-sand {
+  background: linear-gradient(160deg, rgba(236, 216, 183, 0.7), rgba(255, 255, 255, 0.72));
+}
+
+.ui-card-mint {
+  background: linear-gradient(160deg, rgba(182, 215, 197, 0.72), rgba(255, 255, 255, 0.72));
+}
+
+.ui-card-coral {
+  background: linear-gradient(160deg, rgba(243, 184, 167, 0.75), rgba(255, 255, 255, 0.72));
+}
+
+.hero-card {
+  padding: 1.25rem;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-card h2 {
+  margin: 0.2rem 0 0.35rem;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+}
+
+.status-pill {
+  background: #b84444;
+  color: #fff;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status-pill.online {
+  background: #27663d;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  grid-column: span 12;
+}
+
+.card h3 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: 1.4rem;
+}
+
+.card p {
+  margin: 0.45rem 0 0.65rem;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.section-title {
+  margin: 0.25rem 0 0.6rem;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+
+.stack {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ui-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ui-field span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.ui-field input,
+.ui-field select {
+  border: 1px solid rgba(15, 15, 15, 0.14);
+  border-radius: 12px;
+  padding: 0.72rem 0.78rem;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.ui-field input:focus,
+.ui-field select:focus {
+  outline: 2px solid rgba(63, 108, 87, 0.35);
+  outline-offset: 2px;
+}
+
+.ui-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.62rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ui-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-btn-primary {
+  background: #244f3a;
+  color: #fff;
+}
+
+.ui-btn-secondary {
+  background: #9b5f4a;
+  color: #fff;
+}
+
+.ui-btn-ghost {
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--ink);
+  border: 1px solid var(--surface-border);
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.auth-layout {
+  max-width: 560px;
+}
+
+.wide-card {
+  grid-column: span 12;
+}
+
+.error-text {
+  margin: 0;
+  color: #9b1f1f;
+  font-weight: 600;
+}
+
+.success-text {
+  margin: 0.8rem 0 0;
+  color: #205f34;
+  font-weight: 600;
+}
+
+.reveal-1 {
+  animation: rise 0.55s ease-out both;
+}
+
+.reveal-2 {
+  animation: rise 0.8s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 840px) {
+  .card {
+    grid-column: span 4;
+  }
+
+  .wide-card {
+    grid-column: span 6;
+  }
+}

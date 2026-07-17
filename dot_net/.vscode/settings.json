@@ -1,0 +1,7 @@
+{
+    "terminal.integrated.env.windows": {
+        "DOTNET_ROOT": "C:\\ProgramData\\Tools\\dotnet10",
+        "PATH": "C:\\ProgramData\\Tools\\dotnet10;${env:PATH}"
+    },
+    "dotnet.dotnetPath": "C:\\ProgramData\\Tools\\dotnet10\\dotnet.exe"
+}
