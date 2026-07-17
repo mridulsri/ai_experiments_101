@@ -1,0 +1,23 @@
+{
+  "name": "build-with-ai",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @family-expenses/api",
+    "dev:web": "npm run dev -w @family-expenses/web",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\" --names \"API,WEB\" --prefix-colors \"blue,magenta\"",
+    "build:api": "npm run build -w @family-expenses/api",
+    "build:web": "npm run build -w @family-expenses/web",
+    "build": "npm run build:api && npm run build:web",
+    "typecheck:api": "npm run typecheck -w @family-expenses/api",
+    "typecheck:web": "npm run typecheck -w @family-expenses/web",
+    "test:web": "npm run test -w @family-expenses/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

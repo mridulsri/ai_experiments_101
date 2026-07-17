@@ -55,6 +55,37 @@ const serverOptions = {
     },
 };
 const server = new mcp_js_1.McpServer(serverInfo, serverOptions);
+server.registerResource("users-data", "users://all", {
+    description: "Resource for user data",
+    title: "User Data",
+    mimeType: "application/json",
+}, async (uri) => {
+    try {
+        const users = await import("./data/users.json", {
+            with: { type: "json" },
+        }).then((module) => module.default);
+        return {
+            contents: [
+                {
+                    uri: uri.href,
+                    mimeType: "application/json",
+                    text: JSON.stringify(users, null, 2),
+                },
+            ],
+        };
+    }
+    catch {
+        return {
+            contents: [
+                {
+                    uri: uri.href,
+                    mimeType: "application/json",
+                    text: `Failed to load user data`,
+                },
+            ],
+        };
+    }
+});
 // Define a simple tool handler
 /*
    registerTool<OutputArgs extends ZodRawShapeCompat | AnySchema, InputArgs extends undefined | ZodRawShapeCompat | AnySchema = undefined>
@@ -95,7 +126,9 @@ server.registerTool("weather-info", {
     }
     catch {
         return {
-            content: [{ type: "text", text: `Failed to fetch weather information` }],
+            content: [
+                { type: "text", text: `Failed to fetch weather information` },
+            ],
         };
     }
 });
@@ -128,13 +161,15 @@ server.registerTool("create-user", {
     }
     catch {
         return {
-            content: [{ type: "text", text: `Failed to fetch weather information` }],
+            content: [
+                { type: "text", text: `Failed to fetch weather information` },
+            ],
         };
     }
 });
 const createUser = async (input) => {
     // Simulate user creation logic
-    const users = await import('./data/users.json', {
+    const users = await import("./data/users.json", {
         with: { type: "json" },
     }).then((module) => module.default);
     const newUser = { id: users.length + 1, ...input };

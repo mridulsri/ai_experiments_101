@@ -1,10 +1,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod/v4";
-import fs from "node:fs/promises";
 
-const NWS_API_BASE = "https://api.weather.gov";
-const USER_AGENT = "weather-app/1.0";
+import {createUser} from "./apis/users.api.js";
+import {fetchWeatherInfo} from "./apis/weather.api.js";
+
+
+
+
 
 // Create server instance
 
@@ -21,6 +24,42 @@ const serverOptions = {
 };
 
 const server = new McpServer(serverInfo, serverOptions);
+
+server.registerResource(
+  "users-data",
+  "users://all",
+  {
+    description: "Resource for user data",
+    title: "User Data",
+    mimeType: "application/json",
+  },
+  async (uri: { href: string }) => {
+    try {
+      const users = await import("./data/users.json", {
+        with: { type: "json" },
+      }).then((module) => module.default);
+      return {
+        contents: [
+          {
+            uri: uri.href,
+            mimeType: "application/json",
+            text: JSON.stringify(users, null, 2),
+          },
+        ],
+      };
+    } catch {
+      return {
+        contents: [
+          {
+            uri: uri.href,
+            mimeType: "application/json",
+            text: `Failed to load user data`,
+          },
+        ],
+      };
+    }
+  },
+);
 
 // Define a simple tool handler
 /*
@@ -53,7 +92,7 @@ server.registerTool(
     },
   },
   async (input) => {
-     try {
+    try {
       const weatherReport = await fetchWeatherInfo(input.location);
       return {
         content: [
@@ -65,7 +104,9 @@ server.registerTool(
       };
     } catch {
       return {
-        content: [{ type: "text", text: `Failed to fetch weather information` }],
+        content: [
+          { type: "text", text: `Failed to fetch weather information` },
+        ],
       };
     }
   },
@@ -102,38 +143,14 @@ server.registerTool(
       };
     } catch {
       return {
-        content: [{ type: "text", text: `Failed to fetch weather information` }],
+        content: [
+          { type: "text", text: `Failed to fetch weather information` },
+        ],
       };
     }
   },
 );
 
-const createUser = async (input: {
-  name: string;
-  email: string;
-  address: string;
-  phone: string;
-}) => {
-  // Simulate user creation logic
-  const users = await import('./data/users.json', {
-    with: { type: "json" },
-  }).then((module) => module.default);
-
-  const newUser = { id: users.length + 1, ...input };
-  users.push(newUser);
-  fs.writeFile("./src/data/users.json", JSON.stringify(users, null, 2));
-  return newUser.id;
-};
-
-
-const fetchWeatherInfo = async (location: string) => {
-  const response = await fetch(`${NWS_API_BASE}/points/${location}`, {
-    headers: {
-      "User-Agent": USER_AGENT, 
-    },
-  });
-  return response.json();
-};
 
 async function main() {
   console.log("Starting weather MCP server...");
