@@ -1,0 +1,44 @@
+[
+  {
+    "id": "user_1",
+    "name": "Alice",
+    "email": "alice@example.com",
+    "address": "123 Main St, Anytown, USA",
+    "phone": "555-1234"
+  },
+  {
+    "id": "user_2",
+    "name": "Bob",
+    "email": "bob@example.com",
+    "address": "456 Elm St, Othertown, USA",
+    "phone": "555-5678"
+  },
+  {
+    "id": 3,
+    "name": "mridul",
+    "email": "mridu@test.me",
+    "address": "Noida",
+    "phone": "8787878787"
+  },
+  {
+    "id": 4,
+    "name": "mridul",
+    "email": "mridul@test.com",
+    "address": "Noida",
+    "phone": "8787878787"
+  },
+  {
+    "id": 5,
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "address": "123 Main St, Springfield, USA",
+    "phone": "+1-555-123-4567"
+  },
+  {
+    "id": 6,
+    "name": "advika",
+    "email": "advika@test.me",
+    "address": "noida city",
+    "phone": "8787878787"
+  }
+]

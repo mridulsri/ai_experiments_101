@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"dotnet.dotnetPath": "C:\\ProgramData\\Tools\\dotnet10\\dotnet.exe"
+	}
+}
