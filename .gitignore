@@ -1,1 +1,12 @@
 python/src/file_extraction/files/
+build-with-ai/node_modules/.bin/node-gyp-build-optional.ps1
+build-with-ai/node_modules/
+typescript/mcp-101/server/node_modules/
+build-with-ai/apps/api/node_modules/
+build-with-ai/apps/web/node_modules/
+python/mcp_101/cli_project/core/__pycache__/
+python/mcp_101/cli_project/__pycache__/
+python/mcp_101/cli_project/.env
+*.env
+*.development
+build-with-ai/apps/web/dist/
