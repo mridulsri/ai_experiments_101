@@ -23,7 +23,7 @@ async function queryDocuments(question) {
   return {
     answer,
     sources: [...new Set(rows.map(r => r.source))],
-    topSimilarity: parseFloat(rows[0].similarity).toFixed(3),
+    topSimilarity: Number.parseFloat(rows[0].similarity).toFixed(3),
   };
 }
 
